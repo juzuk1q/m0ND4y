@@ -1,0 +1,18 @@
+{
+  "appId": "io.juzuk1q.github.monday",
+  "appName": "monday",
+  "webDir": ".output/public",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto",
+    "allowBackup": false
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": []
+    }
+  }
+}
