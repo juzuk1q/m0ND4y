@@ -1,0 +1,33 @@
+{
+  "name": "monday-mobile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "nuxt generate",
+    "dev": "nuxt dev",
+    "android": "cap sync android",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "nuxt prepare && vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@capacitor/android": "7",
+    "@capacitor/app": "7",
+    "@capacitor/core": "7",
+    "@capacitor/local-notifications": "7",
+    "@capacitor/push-notifications": "7",
+    "@fontsource-variable/manrope": "5",
+    "@fontsource/unbounded": "^5.3.1",
+    "@mdi/js": "7",
+    "@pinia/nuxt": "0.11",
+    "nuxt": "4",
+    "pinia": "3",
+    "vue": "3",
+    "vue-router": "4",
+    "vuetify": "3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7",
+    "typescript": "5",
+    "vue-tsc": "^3.4.4"
+  }
+}
