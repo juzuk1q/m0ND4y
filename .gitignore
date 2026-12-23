@@ -1,0 +1,16 @@
+**/node_modules/
+**/.nuxt/
+**/.output/
+**/__pycache__/
+**/.venv/
+**/.env
+**/.env.*
+!**/.env.example
+**/*.jks
+**/*.keystore
+**/google-services.json
+**/agconnect-services.json
+backend/*.json
+app/android/
+
+app/dist/
