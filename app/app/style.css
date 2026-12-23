@@ -1,0 +1,782 @@
+/* палитра, шрифт и базовые правила всей страницы */
+
+html {
+    overflow-y: auto !important;
+    --blue: #22539c;   /* основной синий (шапка, кнопки, активные элементы) */
+    --navy: #123767;   /* тёмно-синий для акцентов и времени прибытия       */
+    --accent: #ff6500; /* оранжевый акцент (полоски, точка уведомлений)     */
+    --ink: #17263d;    /* основной цвет текста                              */
+    --mute: #5b6b82;   /* второстепенный серый текст                        */
+    --edge: #e5eaf1;   /* тонкие разделители между строками                 */
+    --paper: #f6f7f9;  /* светло-серый фон экранов                          */
+    --tint: #eaf1fb;   /* мягкая голубая подложка под иконки                */
+    --pad: 17px;         /* боковые отступы экрана                            */
+}
+
+body,
+.v-application {
+    font-family: "Manrope Variable", Arial, sans-serif !important;
+    color: var(--ink) !important;
+    background: var(--paper) !important;
+    font-size: 15px;
+    line-height: 1.42;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* убираем синюю вспышку при тапе */
+}
+
+/* центральная колонка приложения (на планшетах не шире 580px, снизу место под nav) */
+main {
+    width: min(100%, 580px);
+    margin: 0 auto;
+    padding: 0 var(--pad) calc(105px + env(safe-area-inset-bottom));
+}
+
+svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+button,
+a {
+    color: inherit;
+    text-decoration: none;
+    text-align: left;
+}
+
+button:active,
+a:active {
+    opacity: 0.76; /* лёгкое затемнение в момент нажатия */
+}
+
+/* общий flex-контейнер для строк и кнопок с иконками */
+header,
+.flex,
+.line,
+.heroBottom,
+.foot,
+.brand,
+.icon,
+.tile,
+.eta,
+.week,
+.switch,
+.choices,
+.choices button,
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.line,
+.foot,
+.week {
+    justify-content: space-between;
+}
+
+/* --- */
+/* AppHeader.vue и кнопки истории */
+
+header {
+    margin: 0 calc(-1 * var(--pad)) 19px;
+    padding: calc(10px + env(safe-area-inset-top)) var(--pad) 10px;
+    background: var(--blue);
+    color: white;
+    min-height: 66px;
+    gap: 9px;
+}
+
+header strong {
+    font-size: 19px;
+    letter-spacing: -0.4px;
+}
+
+/* надпись "понедельник" в шапке шрифтом Unbounded */
+.brand {
+    font-family: "Unbounded", "Manrope Variable", Arial, sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+    margin-right: auto;
+    line-height: 1;
+}
+
+/* плашка с номером группы и подгруппой справа в шапке */
+.pill {
+    background: #194887;
+    border: 1px solid #ffffff47;
+    font-weight: 750;
+    font-size: 13px;
+    border-radius: 5px;
+    padding: 9px 11px;
+    white-space: nowrap;
+    line-height: 18px;
+}
+
+/* квадратные кнопки-иконки (назад, колокольчик, «прочитать все», корзина) */
+.tile,
+.icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.icon {
+    position: relative;
+    background: #194887;
+}
+
+/* оранжевая точка на колокольчике, когда есть непрочитанные уведомления */
+.icon b {
+    position: absolute;
+    background: var(--accent);
+    border: 2px solid #194887;
+    width: 12px;
+    height: 12px;
+    top: 6px;
+    right: 6px;
+    border-radius: 50%;
+}
+
+/* панель кнопок "Прочитать все" и "Удалить прочитанные" в шапке экрана истории */
+.history-tools {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.history-tools .icon {
+    width: 44px;
+    height: 44px;
+}
+
+.history-tools button:disabled {
+    opacity: 0.45;
+}
+
+/* --- */
+/* типографика, заголовки, ссылки и общие карточки */
+
+h1,
+h2,
+strong {
+    font-weight: 800;
+    line-height: 1.24;
+    overflow-wrap: anywhere;
+    display: block;
+}
+
+h1 {
+    font-size: 28px;
+    letter-spacing: -0.95px;
+}
+
+h2 {
+    font-size: 21px;
+    letter-spacing: -0.62px;
+}
+
+small,
+p,
+.foot {
+    color: var(--mute);
+    font-size: 13px;
+    font-weight: 550;
+    display: block;
+    margin-top: 4px;
+}
+
+small,
+.foot small,
+.foot a {
+    font-size: 12px;
+}
+
+/* подзаголовок под h1 (день недели, СП, подгруппа) */
+.meta {
+    margin: 2px 0 15px;
+    font-size: 14px;
+}
+
+.meta:first-letter {
+    text-transform: uppercase;
+}
+
+.section,
+section > h2 {
+    margin: 21px 0 10px;
+}
+
+.section:first-child,
+section > h2:first-child {
+    margin-top: 0;
+}
+
+.link,
+.secondary,
+.foot a {
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 760;
+    gap: 5px;
+}
+
+.link svg {
+    width: 19px;
+}
+
+.plain {
+    color: var(--blue);
+    padding: 7px;
+}
+
+/* белая карточка с тенью */
+.card {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 3px 12px #1635610b;
+    border: 1px solid #e8ebf0;
+    padding: 16px;
+    width: 100%;
+    margin-bottom: 11px;
+}
+
+.grow {
+    flex: 1;
+    min-width: 0;
+}
+
+/* голубая квадратная иконка автобуса */
+.tile {
+    background: var(--tint);
+    color: var(--blue);
+    width: 42px;
+    height: 42px;
+}
+
+/* оранжевая верхняя полоса у карточек транспорта, новостей и выбранной остановки */
+.bus,
+.news,
+.stop {
+    border-top: 3px solid var(--accent);
+}
+
+.card > svg,
+.picker svg {
+    color: var(--blue);
+}
+
+/* --- */
+/* NoticeScreen.vue */
+
+.body {
+    margin: 16px 0;
+    font-size: 16px;
+    white-space: pre-line;
+}
+
+.secondary {
+    display: block;
+    text-align: center;
+    margin: 20px auto;
+}
+
+.error {
+    color: #9e3b10;
+    padding: 8px 0;
+}
+
+/* анимация вращения иконки обновления прогноза автобусов */
+.spin {
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- */
+/* синяя главная карточка дня в HomeScreen.vue */
+
+.hero {
+    background: linear-gradient(116deg, #0756a6, #003780 68%, #002462);
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+    border-radius: 7px;
+    color: white;
+    width: 100%;
+    isolation: isolate;
+    min-height: 174px;
+}
+
+/* декоративный рисунок корпуса в правом нижнем углу карточки */
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/motif.svg") right bottom / min(48%, 205px) auto no-repeat;
+    pointer-events: none;
+}
+
+.hero strong {
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    width: 67%;
+    margin: 11px 0 20px;
+    line-height: 1.24;
+}
+
+.heroTop {
+    font-size: 13px;
+    color: #dfedff;
+    font-weight: 650;
+    display: block;
+}
+
+.heroBottom {
+    display: inline-flex;
+    font-size: 13px;
+    color: white;
+    background: #19488788;
+    border: 1px solid #ffffff73;
+    border-radius: 4px;
+    padding: 8px 11px;
+    line-height: 18px;
+    gap: 8px;
+    font-weight: 750;
+}
+
+.heroBottom svg {
+    width: 18px;
+    height: 18px;
+}
+
+.heroBottom svg:last-child {
+    margin-left: 4px;
+}
+
+/* --- */
+/* HomeScreen.vue, NewsScreen.vue // карточки автобусов и новостей */
+
+.bus > .flex {
+    padding-bottom: 13px;
+}
+
+.bus strong,
+.card strong {
+    font-size: 16px;
+    letter-spacing: -0.3px;
+}
+
+.bus p {
+    margin-top: 2px;
+}
+
+.news small {
+    color: #ae4500;
+    font-weight: 720;
+    margin: 0 0 7px;
+}
+
+.news strong {
+    line-height: 1.4;
+}
+
+.news svg {
+    width: 20px;
+}
+
+/* прибытие автобуса (.eta), пара (article), отсутствующий прогноз (.missing) */
+.eta,
+article,
+.missing {
+    border-top: 1px solid var(--edge);
+    padding: 12px 0;
+}
+
+/* синий бейдж с номером маршрута автобуса */
+.eta b {
+    padding: 3px 9px;
+    min-width: 40px;
+    border-radius: 4px;
+    background: var(--blue);
+    font-size: 16px;
+    color: #fff;
+    text-align: center;
+}
+
+.eta span {
+    font-size: 13px;
+    font-weight: 620;
+    flex: 1;
+}
+
+.eta strong {
+    white-space: nowrap;
+    color: var(--navy);
+    font-weight: 800;
+}
+
+/* время обновления и ссылка на ИТС Сургут */
+.foot {
+    display: flex;
+    margin-top: 3px;
+}
+
+.foot small {
+    margin: 0;
+}
+
+.foot a {
+    font-size: 12px;
+}
+
+/* --- */
+/* LessonList.vue, ScheduleHeader.vue // список пар и полоса выбора недели */
+
+article {
+    display: flex;
+    gap: 14px;
+}
+
+article:first-child {
+    padding-top: 0;
+    border: 0;
+}
+
+article:last-child {
+    padding-bottom: 0;
+}
+
+.clock {
+    min-width: 58px;
+}
+
+.clock b {
+    font-size: 16px;
+    color: var(--blue);
+}
+
+.clock small {
+    font-weight: 650;
+}
+
+/* оранжевая вертикальная полоска слева от ближайшей пары */
+.next .clock {
+    position: relative;
+}
+
+.next .clock:before {
+    content: "";
+    position: absolute;
+    left: -17px;
+    top: 0;
+    width: 4px;
+    height: 44px;
+    background: var(--accent);
+}
+
+/* полоса дней недели Пн - Сб */
+.week {
+    margin: 16px 0 12px;
+    gap: 2px;
+    background: white;
+    border-radius: 6px;
+    padding: 7px 4px;
+    box-shadow: 0 2px 8px #1734660a;
+}
+
+.week button {
+    padding: 7px 0;
+    flex: 1;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* крайние кнопки-стрелки переключения недели не растягиваются */
+.week button:first-child,
+.week button:last-child {
+    flex: 0;
+    color: var(--blue);
+}
+
+.week small {
+    margin: 0 0 3px;
+    color: inherit;
+    font-weight: 600;
+}
+
+/* выбранный день недели */
+.chosen {
+    background: var(--blue);
+    color: white;
+    box-shadow: inset 0 -3px var(--accent);
+}
+
+/* --- */
+/* формы, переключатели, плитки выбора и кнопки Vuetify */
+
+input,
+textarea,
+select {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #cbd6e5;
+    padding: 13px 14px;
+    background: white;
+    color: var(--ink);
+    font-size: 16px;
+    display: block;
+    margin: 12px 0;
+    appearance: auto;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.v-btn {
+    min-height: 48px !important;
+    border-radius: 5px !important;
+    text-transform: none !important;
+    font-size: 15px !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+    font-weight: 750 !important;
+    margin-top: 10px;
+}
+
+/* сегментный переключатель (подгруппа, маршрут, получатели) */
+.switch {
+    background: #e5ebf5;
+    border-radius: 6px;
+    padding: 4px;
+    margin: 12px 0 18px;
+    gap: 0;
+}
+
+.switch button {
+    flex: 1;
+    padding: 10px 0;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 4px;
+    color: #385278;
+}
+
+.switch .on {
+    background: var(--blue);
+    color: white;
+}
+
+/* список остановок в настройке автобусов */
+.picker button {
+    width: 100%;
+    padding: 15px 12px;
+    background: white;
+    border-bottom: 1px solid var(--edge);
+}
+
+/* плитки выбора номеров автобусов */
+.choices {
+    flex-wrap: wrap;
+    margin: 17px 0 22px;
+}
+
+.choices button {
+    padding: 10px 18px;
+    border-radius: 5px;
+    background: white;
+    font-size: 18px;
+    font-weight: 800;
+    gap: 5px;
+    border: 1px solid #cfdbeb;
+    min-width: 72px;
+    justify-content: center;
+}
+
+.choices .active {
+    color: white;
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.choices svg {
+    width: 19px;
+}
+
+/* 4 кнопки подразделений (СП-1 - СП-4) ровно в один ряд */
+.choices.units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 4px;
+}
+
+.choices.units button {
+    min-width: 0;
+    width: 100%;
+    padding: 10px 4px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* --- */
+/* BottomNavigation.vue и баннер push */
+
+nav {
+    position: fixed;
+    z-index: 5;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 580px);
+    background: #fff;
+    border-top: 1px solid var(--edge);
+    gap: 0;
+    padding: 0 4px env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 16px #132f5308;
+}
+
+nav button {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    color: var(--mute);
+    font-weight: 620;
+    position: relative;
+    padding: 11px 0 10px;
+}
+
+nav svg {
+    margin: 0 auto 4px;
+    width: 24px;
+    height: 24px;
+}
+
+/* активная вкладка в нижнем меню и оранжевая полоска сверху неё */
+.picked {
+    color: var(--blue);
+    font-weight: 850;
+}
+
+.picked:before {
+    content: "";
+    width: 65%;
+    height: 3px;
+    background: var(--accent);
+    position: absolute;
+    top: 0;
+    left: 17.5%;
+}
+
+/* всплывающий баннер, когда push приходит при открытом приложении */
+.banner {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top));
+    left: 5%;
+    width: 90%;
+    padding: 16px;
+    background: var(--blue);
+    color: white;
+    border-radius: 6px;
+    border-left: 4px solid var(--accent);
+    z-index: 10;
+}
+
+/* --- */
+/* OnboardingScreen.vue */
+
+.onboard {
+    padding-top: calc(20px + env(safe-area-inset-top));
+}
+
+.onboard-hero {
+    background: linear-gradient(116deg, #0756a6, #003780 68%, #002462);
+    color: white;
+    border-radius: 7px;
+    padding: 22px 18px;
+    margin-bottom: 14px;
+}
+
+.onboard-hero p {
+    color: #dfedff;
+    margin-top: 8px;
+}
+
+.brand-word {
+    font-family: "Unbounded", "Manrope Variable", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    display: block;
+}
+
+/* --- */
+/* адаптация под узкие экраны телефонов (<= 370px и <= 350px) */
+
+@media (max-width: 370px) {
+    html {
+        --pad: 12px;
+    }
+    .brand {
+        font-size: 15px;
+    }
+    .pill {
+        font-size: 12px;
+        padding: 8px;
+    }
+    header {
+        gap: 6px;
+    }
+    .card {
+        padding: 13px;
+    }
+    .eta strong {
+        font-size: 14px;
+    }
+    .hero {
+        padding: 15px;
+    }
+    .hero:after {
+        background-size: 45% auto;
+    }
+    .heroBottom {
+        padding: 7px 9px;
+        gap: 6px;
+    }
+    .hero strong {
+        font-size: 18px;
+    }
+    .next .clock:before {
+        left: -14px;
+    }
+    h2 {
+        font-size: 19px;
+    }
+    .section .link {
+        font-size: 13px;
+    }
+    .eta span {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 350px) {
+    header:has(.history-tools) strong {
+        font-size: 16px;
+    }
+}
