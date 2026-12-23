@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3484d4" stop-opacity="0"/><stop offset="1" stop-color="#3386d9"/></linearGradient>
+ <linearGradient id="facade" x2="1" y2=".7"><stop stop-color="#b2dcff"/><stop offset="1" stop-color="#649ee1"/></linearGradient>
+ <linearGradient id="shadow" x2=".8" y2=".8"><stop stop-color="#2f71ba"/><stop offset="1" stop-color="#114884"/></linearGradient>
+ <linearGradient id="windows" x2=".4" y2=".9"><stop stop-color="#164478"/><stop offset="1" stop-color="#3578bf"/></linearGradient>
+ <g id="window"><path fill="url(#windows)" d="M0 0H15V17H0Z"/><path d="M0 5H15M8 0V17M0 17H15" stroke="#99c9fc" stroke-width=".8"/></g>
+ <g id="floor"><use href="#window" x="0"/><use href="#window" x="20"/><use href="#window" x="40"/><use href="#window" x="60"/><use href="#window" x="80"/><use href="#window" x="100"/><use href="#window" x="120"/></g>
+ <path id="spark" d="M0 24 11 15 32 -10 18 15 32 17 15 20 9 34 8 22Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 190 190 0V190Z"/>
+<g fill="#c7e9ff"><use href="#spark" transform="translate(88 36) scale(.43)" opacity=".6"/><use href="#spark" transform="translate(139 8) scale(.95)" opacity=".15"/><use href="#spark" transform="translate(24 101) scale(.42)" opacity=".35"/></g>
+<path d="M20 155 167 20M0 140 118 33M54 132 190 8" stroke="#9cd7ff" opacity=".21" stroke-width=".7"/>
+<g transform="translate(15 144) skewY(-21) scale(.68 .83)">
+<path d="M0 0H139V116H0Z" fill="#5898d7"/>
+<path d="M-1 0H140V4H-1Z" fill="#c6e7ff"/>
+<use href="#floor" x="3" y="12"/><use href="#floor" x="3" y="36"/><use href="#floor" x="3" y="60"/>
+</g>
+<path fill="url(#facade)" d="M76 102 145 68V190H76Z"/>
+<path fill="url(#shadow)" d="M145 68 207 92V190H145Z"/>
+<path fill="#c6e8ff" d="M72 99 145 63V69L72 105Z"/>
+<path fill="#679fe0" d="M145 63 210 88V94L145 69Z"/>
+<g transform="translate(84 111) skewY(-25)">
+<text y="10" x="3" font-family="Arial,sans-serif" font-weight="900" font-size="21" font-style="italic" fill="#114688">СПК</text>
+<path fill="#2360a4" d="M0 17H53V112H0Z"/>
+<path d="M2 19V107M12 19V107M22 19V107M32 19V107M42 19V107M52 19V107M1 30H52M1 46H52M1 62H52M1 78H52" stroke="#91c5f8" stroke-width="1.2"/>
+<path fill="#cff1ff" opacity=".3" d="M1 18H42L1 67ZM53 45V62L16 100H4Z"/>
+</g>
+<g transform="translate(154 89) skewY(21) scale(.9 1)">
+<use href="#floor"/><use href="#floor" y="24"/><use href="#floor" y="48"/><use href="#floor" y="72"/>
+</g>
+<path fill="#ff731c" d="M62 176 135 153 163 160 85 184 62 181Z"/>
+<path fill="#c94908" d="M85 184 163 160V166L85 190Z"/>
+<path fill="#e1f3ff" d="M67 182 71 183V190H67ZM155 168 160 166V190H155Z"/>
+<path fill="#102f61" opacity=".4" d="M85 190 155 168V190Z"/>
+</svg>
